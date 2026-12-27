@@ -4,7 +4,7 @@ SmallGrid is javascript component for displaying tabular data.
 
 ## Demo (beta)
 
-> [Demo link](http://truehot.github.io/smallGrid/examples/example1.html).
+> [Demo link](https://truehot.github.io/smallGrid/examples/example1.html).
 
 ## Requires
 
