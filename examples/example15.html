@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Footer bar</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
+    <link rel="stylesheet" href="example.css" type="text/css" />
+    <script src="example.js"></script>
+</head>
+<body>
+    <div class="example-with-footer">
+        <div class="small-grid" style="width: 660px; height: 420px;"></div>
+        <div class="additional-actions">
+            <button class="filterRows">Filter names with "a"</button>
+            <button class="clearFilter">Clear filter</button>
+            <button class="clearRows">Clear all rows</button>
+            <button class="reloadRows">Reload rows</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var columns = [
+                { 'name': "Name", 'field': "name", 'width': 110, 'filterable': true },
+                { 'name': "Surname", 'field': "surname", 'width': 110, 'filterable': true },
+                { 'name': "Age", 'field': "age", 'width': 70, 'align': 'center', 'filterable': true },
+                { 'name': "Phone", 'field': "phone", 'width': 150, 'filterable': true },
+                { 'name': "Email", 'field': "email", 'width': 200, 'filterable': true }
+            ];
+
+            var grid;
+            var sourceItems = [];
+            var nameFilter = new SmallGrid.Query.Filter('name').contains('a');
+
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                sourceItems = items;
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns, {
+                    plugins: {
+                        Footer: { enabled: true }
+                    }
+                });
+            });
+
+            document.querySelector('.filterRows').addEventListener('click', function () {
+                if (grid) grid.getViewModel().setFilter(nameFilter);
+            });
+
+            document.querySelector('.clearFilter').addEventListener('click', function () {
+                if (grid) grid.getViewModel().clearFilters();
+            });
+
+            document.querySelector('.clearRows').addEventListener('click', function () {
+                if (grid) grid.getRowsModel().deleteRows();
+            });
+
+            document.querySelector('.reloadRows').addEventListener('click', function () {
+                if (grid) {
+                    grid.getRowsModel().deleteRows();
+                    grid.getRowsModel().items.addItems(sourceItems);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Themes &amp; custom colors</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
+    <link rel="stylesheet" href="example.css" type="text/css" />
+    <script src="example.js"></script>
+</head>
+<body>
+    <div>
+        <div class="multi-grid-layout">
+            <div>
+                <div class="grid-card-label">Forced Light (.grid-theme-light)</div>
+                <div class="small-grid-light grid-theme-light" style="width: 560px; height: 220px;"></div>
+            </div>
+            <div>
+                <div class="grid-card-label">Forced Dark (.grid-theme-dark)</div>
+                <div class="small-grid-dark grid-theme-dark" style="width: 560px; height: 220px;"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+            <div class="grid-card-label">Custom Accent via --sg-* CSS Variables</div>
+            <div class="small-grid-custom" style="width: 720px; height: 240px;"></div>
+            <div class="additional-actions">
+                <span>Accent palette:</span>
+                <button type="button" class="swatch-btn" data-palette="blue"><span class="swatch-dot" style="background:#2563eb;"></span>Blue</button>
+                <button type="button" class="swatch-btn" data-palette="emerald"><span class="swatch-dot" style="background:#059669;"></span>Emerald</button>
+                <button type="button" class="swatch-btn" data-palette="violet"><span class="swatch-dot" style="background:#7c3aed;"></span>Violet</button>
+                <button type="button" class="swatch-btn" data-palette="amber"><span class="swatch-dot" style="background:#d97706;"></span>Amber</button>
+                <button type="button" class="swatch-btn" data-palette="rose"><span class="swatch-dot" style="background:#e11d48;"></span>Rose</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var palettes = {
+                blue: { accent: '#2563eb', hover: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.14)', selLight: '#dbeafe', selDark: '#1e3a5f' },
+                emerald: { accent: '#059669', hover: '#047857', soft: 'rgba(5, 150, 105, 0.15)', selLight: '#d1fae5', selDark: '#134e4a' },
+                violet: { accent: '#7c3aed', hover: '#6d28d9', soft: 'rgba(124, 58, 237, 0.15)', selLight: '#ede9fe', selDark: '#3b1f6e' },
+                amber: { accent: '#d97706', hover: '#b45309', soft: 'rgba(217, 119, 6, 0.16)', selLight: '#fef3c7', selDark: '#5c3415' },
+                rose: { accent: '#e11d48', hover: '#be123c', soft: 'rgba(225, 29, 72, 0.15)', selLight: '#ffe4e6', selDark: '#5b1930' }
+            };
+
+            var columns = [
+                { 'name': "Active", 'field': "isActive", 'width': 55, 'align': 'center', 'formatter': 'Checkbox', 'editor': 'Checkbox', 'sortable': false },
+                { 'name': "Name", 'field': "name", 'width': 110, 'filterable': true },
+                { 'name': "Surname", 'field': "surname", 'width': 110, 'filterable': true },
+                { 'name': "Age", 'field': "age", 'width': 70, 'align': 'center' },
+                { 'name': "Email", 'field': "email", 'width': 200 }
+            ];
+
+            var customEl = document.querySelector('.small-grid-custom');
+            var activePalette = 'emerald';
+
+            function applyPalette(name) {
+                activePalette = name;
+                var p = palettes[name];
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                var selectedBg = isDark ? p.selDark : p.selLight;
+                customEl.style.setProperty('--sg-accent', p.accent);
+                customEl.style.setProperty('--sg-accent-hover', p.hover);
+                customEl.style.setProperty('--sg-accent-soft', p.soft);
+                customEl.style.setProperty('--sg-icon-checked', p.accent);
+                customEl.style.setProperty('--sg-icon-sort', p.accent);
+                customEl.style.setProperty('--sg-icon-filter-active', p.accent);
+                customEl.style.setProperty('--sg-resize-handle-hover', p.accent);
+                customEl.style.setProperty('--sg-row-selected-bg', selectedBg);
+                customEl.style.setProperty('--sg-row-selected-hover-bg', selectedBg);
+            }
+
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                var data = items.map(function (item, idx) {
+                    return Object.assign({ isActive: idx % 2 === 0 }, item);
+                });
+
+                var lightGrid = new SmallGrid.Grid.Create(document.querySelector('.small-grid-light'), data, columns);
+                var darkGrid = new SmallGrid.Grid.Create(document.querySelector('.small-grid-dark'), data, columns);
+                var customGrid = new SmallGrid.Grid.Create(customEl, data, columns);
+
+                lightGrid.getPlugin('RowSelection').selectRowByIndex(1);
+                darkGrid.getPlugin('RowSelection').selectRowByIndex(1);
+                customGrid.getPlugin('RowSelection').selectRowsRangeByIndex(0, 2);
+                customGrid.getPlugin('ColumnSort').sortColumnByIndex(1);
+                applyPalette(activePalette);
+            });
+
+            var buttons = document.querySelectorAll('.swatch-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener('click', function () {
+                    applyPalette(this.getAttribute('data-palette'));
+                });
+            }
+
+            new MutationObserver(function () {
+                applyPalette(activePalette);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        });
+    </script>
+</body>
+</html>

@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>100 000 rows</title>
+    <title>100,000 rows</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -19,7 +18,7 @@
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Column 1", 'field': "property1", 'width': 200 },
                 { 'name': "Column 2", 'field': "property2", 'width': 200 },
@@ -39,9 +38,9 @@
                 items.push(item);
             }
 
-            var grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            var grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
 
-            $('.loadMore').on('click', function () {
+            document.querySelector('.loadMore').addEventListener('click', function () {
                 limit += 100000;
                 items = []
                 for (; i <= limit; i++) {

@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <title>Cell editors</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -21,70 +20,69 @@
         </div>
     </div>
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
-                { 'name': "Text", 'field': "property1", 'width': 200, 'editor': 'Text' },
-                { 'name': "Checkbox", 'field': "property2", 'width': 80, 'editor': 'Checkbox', 'formatter': 'Checkbox', 'align': "center" },
-                { 'name': "Integer", 'field': "property3", 'width': 200, 'editor': 'Integer', 'formatter': 'Money' },
-                { 'name': "Text", 'field': "property4", 'width': 200, 'editor': 'Text', 'formatter': 'Text' },
-                { 'name': "Select", 'field': "property5", 'width': 200, 'editor': 'Select', 'formatter': 'Select' },
-                { 'name': "Text", 'field': "property6", 'width': 200, 'editor': 'Text', 'formatter': 'Text' },
-                { 'name': "None", 'field': "property7", 'width': 200, 'editor': 'None' },
+                { 'name': "Title", 'field': "property1", 'width': 150, 'editor': 'Text' },
+                { 'name': "Active", 'field': "property2", 'width': 70, 'editor': 'Checkbox', 'formatter': 'Checkbox', 'align': "center" },
+                { 'name': "Amount", 'field': "property3", 'width': 110, 'editor': 'Integer', 'formatter': 'Money', 'align': "right" },
+                { 'name': "Rate", 'field': "property4", 'width': 90, 'editor': 'Float', 'formatter': 'Float', 'align': "right" },
+                { 'name': "Status", 'field': "property5", 'width': 120, 'editor': 'Select', 'formatter': 'Select' },
+                { 'name': "Notes", 'field': "property6", 'width': 140, 'editor': 'Text', 'formatter': 'Text' },
+                { 'name': "Read-only", 'field': "property7", 'width': 110, 'editor': 'None' },
             ];
 
             var items = [];
             for (var i = 1; i <= 600; i++) {
-                var item = {};
-                for (var ii = 1; ii < 6; ii++) {
-                    if (ii == 2) {
-                        item["property" + ii] = (i & 1) == 1;
-                    } else {
-                        item["property" + ii] = i + '' + ii;
-                    }
-                    if (i == 2) {
-                        item["property1"] = "Not editable row";
-                        item["property5"] = "";
-                        item["editable"] = false;
-                    } else {
-                        item["property5"] = { "text": "Text1", "value": "Value1" };
-                    }
+                var item = {
+                    property1: "Task #" + i,
+                    property2: (i & 1) === 1,
+                    property3: i * 10 + 3,
+                    property4: (i * 1.25),
+                    property5: { "text": "Open", "value": "open" },
+                    property6: "Note " + i,
+                    property7: "Locked " + i
+                };
+                if (i === 2) {
+                    item.property1 = "Not editable row";
+                    item.property5 = "";
+                    item.editable = false;
                 }
                 items.push(item);
             }
 
-            var grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            var grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
 
             grid.getPlugin('CellEdit').onCellEdited.subscribe(function (e) {
                 if (e.editor.setSource) {
                     e.editor.setSource([{
-                        text: "Text1",
-                        value: "Value1"
+                        text: "Open",
+                        value: "open"
                     }, {
-                        text: "Text2",
-                        value: "Value2"
+                        text: "In Progress",
+                        value: "in_progress"
                     }, {
-                        text: "Text3",
-                        value: "Value3"
+                        text: "Done",
+                        value: "done"
                     }]);
                 }
             });
 
-            $('.auto-edit').change(function () {
+            document.querySelector('.auto-edit').addEventListener('change', function () {
                 var settings = grid.getSettings();
                 settings.plugins.CellEdit.editOnClick = this.checked;
             });
 
-            $('.editCell').click(function () {
+            document.querySelector('.editCell').addEventListener('click', function () {
                 var column = grid.getColumnsModel().getColumnByIndex(2);
                 var row = grid.getRowsModel().getRowByIndex(2);
                 grid.getPlugin('CellEdit').editCellById(column.id, row.id);
             });
 
-            $('.applyEditCell').click(function () {
+            document.querySelector('.applyEditCell').addEventListener('click', function () {
                 grid.getPlugin('CellEdit').applyEdit();
             });
 
-            $('.cancelEditCell').click(function () {
+            document.querySelector('.cancelEditCell').addEventListener('click', function () {
                 grid.getPlugin('CellEdit').cancelEdit();
             });
         });

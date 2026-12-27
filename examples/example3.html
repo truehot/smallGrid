@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <title>Filterable columns</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -21,7 +20,7 @@
         </div>
     </div>
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Name", 'field': "name", 'width': 100, 'filterable': true },
                 { 'name': "Surname", 'field': "surname", 'width': 100, 'filterable': true },
@@ -32,27 +31,27 @@
 
             var grid;
             var filter = new SmallGrid.Query.Filter('name').contains("M");
-            $.getJSON("generated50.json", function (items) {
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
             });
 
-            $('.disableFilters').on('click', function () {
+            document.querySelector('.disableFilters').addEventListener('click', function () {
                 var columns = grid.getColumnsModel().getColumns();
                 for (var i = 0; i < columns.length; i++) columns[i].filterable = false;
                 grid.getColumnsModel().updateColumns(columns);
             });
 
-            $('.enableFilters').on('click', function () {
+            document.querySelector('.enableFilters').addEventListener('click', function () {
                 var columns = grid.getColumnsModel().getColumns();
                 for (var i = 0; i < columns.length; i++) columns[i].filterable = true;
                 grid.getColumnsModel().updateColumns(columns);
             });
 
-            $('.filterColumn').on('click', function () {
+            document.querySelector('.filterColumn').addEventListener('click', function () {
                 grid.getViewModel().setFilter(filter);
             });
 
-            $('.clearFilter').on('click', function () {
+            document.querySelector('.clearFilter').addEventListener('click', function () {
                 grid.getViewModel().clearFilterById(filter.getId());
             });
         });

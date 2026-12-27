@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Grid events</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
+    <link rel="stylesheet" href="example.css" type="text/css" />
+    <script src="example.js"></script>
+</head>
+<body>
+    <div>
+        <div class="small-grid" style="width: 720px; height: 340px;"></div>
+
+        <div class="event-log-panel">
+            <div class="event-log-header">
+                <span>Live Event Log (click, double-click, sort, resize, edit, or scroll)</span>
+                <button type="button" class="clearLogBtn" style="padding: 3px 10px; font-size: 12px; border: 1px solid var(--sg-border-strong); border-radius: 5px; background: var(--sg-bg); color: var(--sg-text); cursor: pointer;">Clear log</button>
+            </div>
+            <ul class="event-log-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var logList = document.querySelector('.event-log-list');
+            var resizingColumn = null;
+
+            function logEvent(name, detail) {
+                var li = document.createElement('li');
+                li.innerHTML = '<span class="event-log-tag">' + SmallGrid.Utils.escapeHtml(name) + '</span>' + SmallGrid.Utils.escapeHtml(detail);
+                logList.insertBefore(li, logList.firstChild);
+                while (logList.children.length > 40) {
+                    logList.removeChild(logList.lastChild);
+                }
+            }
+
+            var columns = [
+                { 'name': "Name", 'field': "name", 'width': 110, 'editor': 'Text', 'filterable': true },
+                { 'name': "Surname", 'field': "surname", 'width': 110, 'editor': 'Text', 'filterable': true },
+                { 'name': "Age", 'field': "age", 'width': 75, 'align': 'center', 'editor': 'Integer' },
+                { 'name': "Phone", 'field': "phone", 'width': 155 },
+                { 'name': "Email", 'field': "email", 'width': 220 }
+            ];
+
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                var grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
+                var view = grid.getView();
+
+                view.onCellClick.subscribe(function (evt) {
+                    logEvent('onCellClick', 'row ' + evt.row.calcIndex + ', column "' + evt.column.name + '" = ' + evt.row.item[evt.column.field]);
+                });
+
+                view.onCellDblClick.subscribe(function (evt) {
+                    logEvent('onCellDblClick', 'row ' + evt.row.calcIndex + ', column "' + evt.column.name + '"');
+                });
+
+                view.onHeaderClick.subscribe(function (evt) {
+                    logEvent('onHeaderClick', 'column "' + evt.column.name + '"' + (evt.type ? ' (' + evt.type + ')' : ''));
+                });
+
+                view.onColumnResizeStart.subscribe(function (evt) {
+                    resizingColumn = grid.getViewModel().getColumnByIndex(evt.cellIndex);
+                });
+
+                view.onColumnResizeStop.subscribe(function () {
+                    if (resizingColumn) {
+                        logEvent('onColumnResizeStop', 'column "' + resizingColumn.name + '" -> ' + resizingColumn.width + 'px');
+                        resizingColumn = null;
+                    }
+                });
+
+                view.onScrollStop.subscribe(function () {
+                    var content = view.getNode('content');
+                    logEvent('onScrollStop', 'scrollTop=' + Math.round(content.scrollTop) + ', scrollLeft=' + Math.round(content.scrollLeft));
+                });
+
+                grid.getPlugin('CellEdit').onCellEdited.subscribe(function (evt) {
+                    logEvent('onCellEdited', 'opened editor for row ' + evt.row.calcIndex + ', column "' + evt.column.name + '"');
+                });
+
+                logEvent('onInitialize', 'loaded ' + items.length + ' rows and ' + columns.length + ' columns');
+            });
+
+            document.querySelector('.clearLogBtn').addEventListener('click', function () {
+                logList.innerHTML = '';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -6,31 +6,29 @@ QUnit.test("Click", function (assert) {
     var done3 = assert.async();
     var done4 = assert.async();
 
-    var $wrapper = $('<div style="overflow: scroll;width:500px; height:500px; position:absolute; left:-1000px; top:-1000px;"/>');
-    var $r1 = $('<div style="width:100px; height:100px" class="row"></div>').appendTo($wrapper);
-    var $r1el1 = $('<div style="width:100px; height:100px">cell1</div>').appendTo($r1);
-    var $r1el2 = $('<div style="width:100px; height:100px">cell2</div>').appendTo($r1);
-    var $r1el3 = $('<div style="width:100px; height:100px">cell3</div>').appendTo($r1);
+    var wrapper = TestHelpers.append(document.getElementById("qunit-fixture"), '<div style="overflow: scroll;width:500px; height:500px; position:absolute; left:-1000px; top:-1000px;"></div>');
+    var r1 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px" class="row"></div>');
+    var r1el1 = TestHelpers.append(r1, '<div style="width:100px; height:100px">cell1</div>');
+    var r1el2 = TestHelpers.append(r1, '<div style="width:100px; height:100px">cell2</div>');
+    var r1el3 = TestHelpers.append(r1, '<div style="width:100px; height:100px">cell3</div>');
 
-    var $r2 = $('<div style="width:100px; height:100px"  class="row"></div>').appendTo($wrapper);
-    var $r2el1 = $('<div style="width:100px; height:100px">cell1</div>').appendTo($r2);
-    var $r2el2 = $('<div style="width:100px; height:100px">cell2</div>').appendTo($r2);
-    var $r2el3 = $('<div style="width:100px; height:100px">cell3</div>').appendTo($r2);
+    var r2 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px"  class="row"></div>');
+    var r2el1 = TestHelpers.append(r2, '<div style="width:100px; height:100px">cell1</div>');
+    var r2el2 = TestHelpers.append(r2, '<div style="width:100px; height:100px">cell2</div>');
+    var r2el3 = TestHelpers.append(r2, '<div style="width:100px; height:100px">cell3</div>');
 
-    var $r3 = $('<div style="width:100px; height:100px"  class="row"></div>').appendTo($wrapper);
-    var $r3el1 = $('<div style="width:100px; height:100px">cell1</div>').appendTo($r3);
-    var $r3el2 = $('<div style="width:100px; height:100px">cell2</div>').appendTo($r3);
-    var $r3el3 = $('<div style="width:100px; height:100px">cell3</div>').appendTo($r3);
+    var r3 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px"  class="row"></div>');
+    var r3el1 = TestHelpers.append(r3, '<div style="width:100px; height:100px">cell1</div>');
+    var r3el2 = TestHelpers.append(r3, '<div style="width:100px; height:100px">cell2</div>');
+    var r3el3 = TestHelpers.append(r3, '<div style="width:100px; height:100px">cell3</div>');
 
-
-    $wrapper.appendTo('#qunit-fixture');
 
     var handleCellClickExecuted = false;
     var handleCellContextMenuExecuted = false;
     var handleCellDblClickExecuted = false;
     var handleCellKeyDownExecuted = false;
 
-    var handler = SmallGrid.Handler.Click.Create($wrapper, {
+    var handler = SmallGrid.Handler.Click.Create(wrapper, {
         "rowIdentifier": ".row",
         "cellIdentifier": "DIV",
         "handleClick": handleCellClick,
@@ -39,10 +37,10 @@ QUnit.test("Click", function (assert) {
         "handleKeyDown": handleCellKeyDown
     });
 
-    $r3el2.trigger('click');
-    $r1el3.trigger('dblclick');
-    $r2el3.trigger('keydown');
-    $r2el1.trigger('contextmenu');
+    TestHelpers.fire(r3el2, 'click');
+    TestHelpers.fire(r1el3, 'dblclick');
+    TestHelpers.fire(r2el3, 'keydown');
+    TestHelpers.fire(r2el1, 'contextmenu');
 
     setTimeout(function () {
         assert.equal(handleCellClickExecuted, true, "handleCellClickExecuted");

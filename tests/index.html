@@ -2,17 +2,20 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <link rel="icon" href="data:," />
     <title>Tests</title>
     <link rel="stylesheet" href="qunit/qunit-1.19.0.css">
+    <link rel="stylesheet" href="../dist/styles.all.css" id="grid-styles">
 </head>
 <body>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
 
     <script src="qunit/qunit-1.19.0.js"></script>
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.js"></script>
+    <script src="../dist/small.grid.all.js"></script>
+    <script src="helpers.js"></script>
 
+    <script src="core/dom.js"></script>
     <script src="core/cell.editor.js"></script>
     <script src="core/cell.formatter.js"></script>
     <script src="core/cell.headerformatter.js"></script>
@@ -26,6 +29,7 @@
     <script src="core/query.row.request.js"></script>
     <script src="core/grid.js"></script>
     <script src="core/handler.click.js"></script>
+    <script src="core/handler.container.js"></script>
     <script src="core/handler.resize.js"></script>
     <script src="core/handler.scroll.js"></script>
     <script src="core/handler.shared.js"></script>
@@ -37,5 +41,14 @@
     <script src="core/view.model.js"></script>
     <script src="core/view.builder.js"></script>
     <script src="core/view.window.js"></script>
+    <script src="core/container.js"></script>
+    <script src="core/settings.values.js"></script>
+    <script src="core/view.events.js"></script>
+
+    <script src="plugins/cell.edit.js"></script>
+    <script src="plugins/column.filter.menu.js"></script>
+    <script src="plugins/column.picker.menu.js"></script>
+    <script src="plugins/column.resize.js"></script>
+    <script src="plugins/footer.js"></script>
 </body>
 </html>

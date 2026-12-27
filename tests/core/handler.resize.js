@@ -9,22 +9,16 @@ QUnit.test("Resize", function (assert) {
     var handleResizeStartExecuted = false;
     var handleResizeStopExecuted = false;
 
-    var $wrapper = $('<div style="overflow: scroll;width:500px; height:500px; position:absolute; left:-1000px; top:-1000px;"/>');
+    var wrapper = TestHelpers.append(document.getElementById("qunit-fixture"), '<div style="overflow: scroll;width:500px; height:500px; position:absolute; left:-1000px; top:-1000px;"></div>');
 
-    var $el1 = $('<div style="width:100px; height:100px">element1</div>');
-    var $hd1 = $('<span class="resize-handler" ></span>').appendTo($el1);
-    var $el2 = $('<div style="width:100px; height:100px">element2</div>');
-    var $hd2 = $('<span class="resize-handler" ></span>').appendTo($el2);
-    var $el3 = $('<div style="width:100px; height:100px">element3</div>');
-    var $hd3 = $('<span class="resize-handler" ></span>').appendTo($el3);
+    var el1 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px">element1</div>');
+    var hd1 = TestHelpers.append(el1, '<span class="resize-handler" ></span>');
+    var el2 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px">element2</div>');
+    var hd2 = TestHelpers.append(el2, '<span class="resize-handler" ></span>');
+    var el3 = TestHelpers.append(wrapper, '<div style="width:100px; height:100px">element3</div>');
+    var hd3 = TestHelpers.append(el3, '<span class="resize-handler" ></span>');
 
-    $el1.appendTo($wrapper);
-    $el2.appendTo($wrapper);
-    $el3.appendTo($wrapper);
-
-    $wrapper.appendTo('#qunit-fixture');
-
-    var handler = SmallGrid.Handler.Resize.Create($wrapper, {
+    var handler = SmallGrid.Handler.Resize.Create(wrapper, {
         "cellIdentifier": "DIV",
         "handleResize": handleResize,
         "handleResizeStart": handleResizeStart,
@@ -32,20 +26,11 @@ QUnit.test("Resize", function (assert) {
         "handlerIdentifier": ".resize-handler"
     });
 
-    $hd2.trigger("mousedown");
+    TestHelpers.fire(hd2, "mousedown");
 
-    $("body").trigger(
-        $.extend(
-            {},
-            $.Event('mousemove'),
-            {
-                pageX: 1000,
-                pageY: 1000
-            }
-        )
-    );
+    TestHelpers.fireAt(document.body, "mousemove", 1000, 1000);
 
-    $hd2.trigger("mouseup");
+    TestHelpers.fire(hd2, "mouseup");
 
     setTimeout(function () {
         assert.equal(handleResizeExecuted, true, "handleResizeExecuted");

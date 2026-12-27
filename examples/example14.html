@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Column checkbox example</title>
+    <title>Checkbox column</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -22,7 +21,7 @@
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Checkbox", 'field': "isActive", 'width': 30, editor: 'Checkbox', headerFormatter: 'Checkbox', formatter: 'Checkbox', align: 'center', sortable: false, 'filterable': false },
                 { 'name': "Name", 'field': "name", 'width': 100 },
@@ -33,32 +32,32 @@
             ];
 
             var grid;
-            $.getJSON("generated50.json", function (items) {
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
                 var settings = grid.getSettings();
                 settings.plugins.CellEdit.editOnClick = true;
             });
 
-            $('.one').on('click', function () {
+            document.querySelector('.one').addEventListener('click', function () {
                 var plugin = grid.getPlugin("ColumnCheckbox");
                 plugin.toggleColumnByIndex(0, function (column, row) {
                     row.item[column.field] = !(row.calcIndex % 2 ? !row.item[column.field] : row.item[column.field]);
                 });
             });
 
-            $('.two').on('click', function () {
+            document.querySelector('.two').addEventListener('click', function () {
                 var plugin = grid.getPlugin("ColumnCheckbox");
                 plugin.toggleColumnByIndex(0, function (column, row) {
                     row.item[column.field] = !(row.calcIndex % 3 ? !row.item[column.field] : row.item[column.field]);
                 });
             });
 
-            $('.three').on('click', function () {
+            document.querySelector('.three').addEventListener('click', function () {
                 var plugin = grid.getPlugin("ColumnCheckbox");
                 plugin.checkColumnByIndex(0);
             });
 
-            $('.four').on('click', function () {
+            document.querySelector('.four').addEventListener('click', function () {
                 var plugin = grid.getPlugin("ColumnCheckbox");
                 plugin.uncheckColumnByIndex(0);
             });

@@ -154,4 +154,41 @@ QUnit.test("Row", function (assert) {
 
 });
 
+QUnit.test("Row: batch methods", function (assert) {
+    function create() {
+        return SmallGrid.Row.Create([{ a: 1 }, { a: 2 }], SmallGrid.Settings.Create());
+    }
 
+    function countChanges(model) {
+        var changes = { count: 0 };
+        model.onChange.subscribe(function () { changes.count++; });
+        return changes;
+    }
+
+    var model = create();
+    var changes = countChanges(model);
+    var added = [model.createRow({ a: 3 }), model.createRow({ a: 3 })];
+    assert.equal(model.addRows(added), model, "addRows returns the model");
+    assert.equal(model.total(), 4, "addRows adds to the end");
+    assert.deepEqual(model.getRows().slice(2), added, "the same objects");
+    assert.equal(changes.count, 1, "one notification");
+
+    [
+        ["setRows", function (model) { return model.setRows([]); }],
+        ["items.setItems", function (model) { return model.items.setItems([]); }]
+    ].forEach(function (method) {
+        var model = create();
+        var changes = countChanges(model);
+        assert.equal(method[1](model), model, method[0] + " returns the model");
+        assert.equal(model.total(), 2, method[0] + " with an empty list changes nothing");
+        assert.equal(changes.count, 0, method[0] + ": no notification");
+    });
+
+    ["deleteRows", "items.deleteItems"].forEach(function (name) {
+        var model = create();
+        var changes = countChanges(model);
+        (name === "items.deleteItems" ? model.items.deleteItems : model.deleteRows)();
+        assert.equal(model.total(), 0, name + " clears the model");
+        assert.equal(changes.count, 1, name + ": one notification");
+    });
+});

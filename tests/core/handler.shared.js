@@ -15,9 +15,9 @@ QUnit.test("Shared", function (assert) {
     handler.onResize.subscribe(handleResize);
     handler.onContextMenu.subscribe(handleContextMenu);
 
-    $(window).trigger('click');
-    $(window).trigger('resize');
-    $(window).trigger('contextmenu');
+    TestHelpers.fire(window, 'click');
+    TestHelpers.fire(window, 'resize');
+    TestHelpers.fire(window, 'contextmenu');
 
 
     setTimeout(function () {

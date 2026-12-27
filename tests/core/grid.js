@@ -1,9 +1,9 @@
 QUnit.module("SmallGrid");
 QUnit.test("Grid", function (assert) {
 
-    var $div = $('<div/>');
+    var div = document.createElement("div");
 
-    var grid = new SmallGrid.Grid.Create($div, [], [], { "renderDelay": 5 }, false);
+    var grid = new SmallGrid.Grid.Create(div, [], [], { "renderDelay": 5 }, false);
     var settings = grid.getSettings();
     settings.plugins = { "ColumnSort": {} };
     grid.init();

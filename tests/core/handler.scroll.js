@@ -1,14 +1,10 @@
 QUnit.module("SmallGrid.Handler");
 QUnit.test("Scroll", function (assert) {
 
-    var $wrapper = $('<div style="overflow: scroll;width:100px; height:100px; position:absolute; left:-1000px; top:-1000px;"/>');
-    var $content = $('<div style="width:1000px; height:1000px">test</div>');
+    var wrapper = TestHelpers.append(document.getElementById("qunit-fixture"), '<div style="overflow: scroll;width:100px; height:100px; position:absolute; left:-1000px; top:-1000px;"></div>');
+    TestHelpers.append(wrapper, '<div style="width:1000px; height:1000px">test</div>');
 
-    $content.appendTo($wrapper);
-
-    $wrapper.appendTo('#qunit-fixture');
-
-    var handler = SmallGrid.Handler.Scroll.Create($wrapper, {
+    var handler = SmallGrid.Handler.Scroll.Create(wrapper, {
         "handleScrollStart": handleScrollStart,
         "handleScrollStop": handleScrollStop,
         "handleScroll": handleScroll,
@@ -38,10 +34,10 @@ QUnit.test("Scroll", function (assert) {
         done1();
     });
 
-    setTimeout(function () {
+    TestHelpers.waitFor(function () { return handleScrollStopExecuted; }).then(function () {
         assert.equal(handleScrollStopExecuted, true, "handleScrollStopExecuted");
         done2();
-    }, 500);
+    });
 
     setTimeout(function () {
         assert.equal(handleScrollExecuted, true, "handleScrollExecuted");
@@ -58,10 +54,10 @@ QUnit.test("Scroll", function (assert) {
         done5();
     });
 
-    setTimeout(function () {
+    TestHelpers.waitFor(function () { return handleMouseWheelStopExecuted; }).then(function () {
         assert.equal(handleMouseWheelStopExecuted, true, "handleMouseWheelStopExecuted");
         done6();
-    }, 400);
+    });
 
     function handleScrollStart(e) {
         assert.equal(e.topDelta, 100, "topDelta");
@@ -72,7 +68,7 @@ QUnit.test("Scroll", function (assert) {
     function handleScrollStop(e) {
         handleScrollStopExecuted = true;
         handler.destroy();
-        $wrapper.remove();
+        wrapper.parentNode.removeChild(wrapper);
     }
 
     function handleScroll(e) {
@@ -92,11 +88,11 @@ QUnit.test("Scroll", function (assert) {
     }
 
 
-    $wrapper.scrollTop(100);
-    $wrapper.scrollLeft(200);
-    $wrapper.scroll();
+    wrapper.scrollTop = 100;
+    wrapper.scrollLeft = 200;
+    TestHelpers.fire(wrapper, "scroll");
 
-    $wrapper.trigger("wheel", {});
+    TestHelpers.fire(wrapper, "wheel");
 
 });
 

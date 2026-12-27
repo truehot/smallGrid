@@ -19,10 +19,10 @@ QUnit.test("Builder", function (assert) {
     var cellHtml = builder.buildCellContentHtml(columns.getColumnByIndex(0), rows.getRowByIndex(0));
     var headerCellHtml = builder.buildHeaderCellContentHtml(columns.getColumnByIndex(0));
 
-    assert.equal(Object.keys(el).length, 14, "buildViewPortElements");
+    assert.equal(Object.keys(el).length, 13, "buildViewPortElements");
 
 
-    assert.equal(el['viewport'].html(), "<div class=\"grid-header disable-text-selection\"><div class=\"grid-header-wrap\"><table class=\"grid-header-table\"><colgroup></colgroup><tbody></tbody></table></div></div><div class=\"grid-content\"><div class=\"grid-content-wrap\"><table class=\"grid-content-table\"><colgroup></colgroup><tbody></tbody></table></div></div><div class=\"grid-footer\"></div><div class=\"grid-preload-font\"></div>", "buildViewPortElements");
+    assert.equal(el['viewport'].innerHTML, "<div class=\"grid-header disable-text-selection\"><div class=\"grid-header-wrap\"><table class=\"grid-header-table\"><colgroup></colgroup><tbody></tbody></table></div></div><div class=\"grid-content\"><div class=\"grid-content-wrap\"><table class=\"grid-content-table\"><colgroup></colgroup><tbody></tbody></table></div></div><div class=\"grid-footer\"></div>", "buildViewPortElements");
 
     assert.equal(headerHtml, "<tr class='grid-header-row'><td style='height:20px' class='grid-header-cell grid-cursor-pointer'><div class='grid-header-cell-div'><span class='grid-column-name'>" + column.name + "</span></div><span class='grid-resizable-handle' data-click-type='resize'></span></td><td class='grid-header-cell grid-cell-column-last' style='height:20px'></td></tr>", "buldHeaderColumnsHtml");
 

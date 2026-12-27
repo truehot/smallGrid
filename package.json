@@ -1,6 +1,6 @@
 {
   "name": "smallgrid",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Javascript component for displaying tabular data.",
   "license": "MIT",
   "repository": {
@@ -8,31 +8,28 @@
     "url": "git://github.com/truehot/smallGrid.git"
   },
   "homepage": "https://github.com/truehot/smallGrid",
-  "bugs": { 
-	"url" : "https://github.com/truehot/smallGrid/issues"
+  "bugs": {
+    "url": "https://github.com/truehot/smallGrid/issues"
   },
   "author": {
     "name": "Aleksandrs Kornevs",
     "email": "smallgridinfo@gmail.com"
   },
   "engines": {
-    "node": ">=0.12.0"
+    "node": ">=22.12.0"
   },
   "keywords": [
     "grid",
     "dataGrid",
-    "jsGrid",
-    "jQuery grid"
+    "jsGrid"
   ],
   "scripts": {
-    "test": "grunt travis --verbose"
-  },
-  "dependencies": {
-     "jquery": "~2.1.3"
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "test:examples": "npm run build && node scripts/compare-examples.mjs"
   },
   "devDependencies": {
-    "grunt": "~0.4.1",
-    "grunt-contrib-qunit": "~0.2.1",
-    "qunitjs": "~1.19.0"
+    "puppeteer-core": "^26.3.0",
+    "terser": "^5.51.4"
   }
 }

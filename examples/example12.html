@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Add/update/delete grid rows</title>
+    <title>Dynamic rows &amp; columns (CRUD)</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -24,7 +23,7 @@
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Name", 'field': "name", 'width': 100, 'filterable': true },
                 { 'name': "Surname", 'field': "surname", 'width': 100, 'filterable': true },
@@ -34,36 +33,36 @@
             ];
 
             var grid;
-            $.getJSON("generated50.json", function (items) {
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
             });
 
             var counter = 1;
 
-            $('.addFirstColumn').on('click', function () {
+            document.querySelector('.addFirstColumn').addEventListener('click', function () {
                 var column = grid.getColumnsModel().createColumn(getColumnItem(++counter));
                 grid.getColumnsModel().insertColumnBeforeIndex(0, column);
             });
 
-            $('.updateFirstColumn').on('click', function () {
+            document.querySelector('.updateFirstColumn').addEventListener('click', function () {
                 var column = grid.getColumnsModel().createColumn(getColumnItem(++counter));
                 grid.getColumnsModel().updateColumnByIndex(0, column);
             });
 
-            $('.deleteFirstColumn').on('click', function () {
+            document.querySelector('.deleteFirstColumn').addEventListener('click', function () {
                 grid.getColumnsModel().deleteColumnByIndex(0);
             });
 
-            $('.addFirstRow').on('click', function () {
+            document.querySelector('.addFirstRow').addEventListener('click', function () {
                 var row = grid.getRowsModel().createRow(getRowItem(++counter));
                 grid.getRowsModel().insertRowBeforeIndex(0, row);
             });
 
-            $('.updateFirstRow').on('click', function () {
+            document.querySelector('.updateFirstRow').addEventListener('click', function () {
                 grid.getRowsModel().items.updateItemByIndex(0, getRowItem(++counter));
             });
 
-            $('.deleteFirstRow').on('click', function () {
+            document.querySelector('.deleteFirstRow').addEventListener('click', function () {
                 grid.getRowsModel().deleteRowByIndex(0);
             });
 

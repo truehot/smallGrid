@@ -10,7 +10,7 @@ QUnit.test("Settings", function (assert) {
     assert.ok(settings["maxSupportedCssHeight"] !== undefined, "maxSupportedCssHeigh");
 
     var value = Math.random();
-    var settings1 = jQuery.extend({}, settings);
+    var settings1 = SmallGrid.Dom.extend({}, settings);
     settings1["maxSupportedCssHeight"] = value;
     settings["maxSupportedCssHeight"] = value;
     assert.deepEqual(settings1, settings, "setSettings");

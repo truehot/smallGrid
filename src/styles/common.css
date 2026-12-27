@@ -1,0 +1,327 @@
+/* Common styles for SmallGrid */
+
+.grid-table, .grid-header-table, .grid-col, .grid-cell, .grid-footer {
+    font-family: var(--sg-font-family);
+    font-size: var(--sg-font-size);
+    line-height: var(--sg-line-height);
+}
+
+.grid-viewport {
+    position: relative;
+    outline: 1px solid var(--sg-border-strong);
+    box-shadow: var(--sg-shadow-grid);
+    background-color: var(--sg-header-bg);
+    color: var(--sg-text);
+    box-sizing: content-box;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    min-height: 20px;
+    min-width: 20px;
+}
+
+.grid-header {
+    overflow: hidden;
+    background-color: var(--sg-header-bg);
+}
+
+.grid-content {
+    overflow: auto;
+    background-color: var(--sg-bg);
+}
+
+.grid-footer {
+    height: 18px;
+    line-height: 18px;
+    margin-top: 1px;
+    display: none;
+    overflow: hidden;
+    outline: 1px solid var(--sg-border-strong);
+    padding: 5px 10px;
+    background-color: var(--sg-footer-bg);
+    color: var(--sg-footer-text);
+    font-size: 12px;
+}
+
+.grid-content-wrap, .grid-header-wrap {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    width: 100%;
+}
+
+.grid-content-table, .grid-header-table {
+    border-spacing: 0;
+    empty-cells: show;
+    margin: 0;
+    max-width: none;
+    outline: 0 none;
+    padding: 0;
+    position: relative;
+    table-layout: fixed;
+    width: 0;
+    color: var(--sg-text);
+}
+
+.grid-header-cell {
+    border-color: var(--sg-header-border);
+    border-bottom-color: var(--sg-header-bottom-border);
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    position: relative;
+    padding: 4px 8px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    line-height: var(--sg-line-height);
+    background-color: var(--sg-header-bg);
+    color: var(--sg-header-text);
+    transition: background-color 0.12s ease;
+}
+
+.grid-header-cell.grid-cursor-pointer:hover {
+    background-color: var(--sg-header-hover-bg);
+}
+
+.grid-header-cell-div, .grid-cell {
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.grid-cell {
+    border-color: var(--sg-border);
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    padding: 4px 8px;
+    color: inherit;
+}
+
+.grid-cell-hide-border {
+    border-right-width: 0;
+}
+
+.grid-cell-row-last {
+    border-bottom-width: 0;
+}
+
+.grid-cell-column-last {
+    border-right-width: 0;
+}
+
+.grid-cell-column-last-disabled {
+    border-right-width: 0;
+    box-shadow: 1px 0 0 var(--sg-border);
+}
+
+.grid-cell-formatter {
+    height: 100%;
+    overflow: hidden;
+    width: 100%;
+}
+
+.grid-scroll-vertical, .grid-scroll-horisontal {
+    height: 0;
+    position: relative;
+    width: 0;
+}
+
+.disable-text-selection {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.grid-cursor-pointer {
+    cursor: pointer;
+}
+
+.grid-cursor-resize {
+    cursor: col-resize;
+}
+
+.grid-column-name {
+    display: inline;
+    overflow: hidden;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.grid-sortable {
+    display: inline;
+}
+
+.grid-resizable-handle {
+    cursor: col-resize;
+    display: block;
+    font-size: 0.1px;
+    height: 100%;
+    position: absolute;
+    right: -3px;
+    top: 0;
+    width: 8px;
+    z-index: 1;
+}
+
+.grid-resizable-handle:after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 3px;
+    width: 2px;
+    border-radius: 1px;
+    background-color: transparent;
+    transition: background-color 0.12s ease;
+}
+
+.grid-resizable-handle:hover:after {
+    background-color: var(--sg-resize-handle-hover);
+}
+
+.grid-sort-icon-asc,
+.grid-sort-icon-desc {
+    margin-left: 5px;
+    padding-right: 10px;
+}
+
+.grid-header-filter {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -8px;
+    text-align: center;
+    width: 20px;
+    height: 16px;
+    line-height: 16px;
+    border-radius: var(--sg-radius-sm);
+    transition: background-color 0.12s ease;
+}
+
+.grid-header-filter:hover {
+    background-color: var(--sg-accent-soft);
+}
+
+.grid-header-filter-active .grid-header-filter {
+    background-color: var(--sg-accent-soft);
+}
+
+.grid-cell-align-right .grid-header-filter {
+    margin-left: 5px;
+    margin-top: 0;
+    position: relative;
+    top: auto;
+    display: inline-block;
+}
+
+.grid-cell-edit {
+    overflow: visible;
+    padding: 0;
+}
+
+.grid-cell-edit > label {
+    display: block;
+}
+
+.grid-row-valign-top {
+    vertical-align: top;
+}
+
+.grid-row-valign-bottom {
+    vertical-align: bottom;
+}
+
+.grid-row-valign-middle {
+    vertical-align: middle;
+}
+
+.grid-row-valign-baseline {
+    vertical-align: baseline;
+}
+
+.grid-cell-align-center {
+    text-align: center;
+}
+
+.grid-cell-align-right {
+    text-align: right;
+}
+
+.grid-row-odd {
+    background-color: var(--sg-row-odd-bg);
+}
+
+.grid-row-even {
+    background-color: var(--sg-row-even-bg);
+}
+
+:where(.grid-row):hover {
+    background-color: var(--sg-row-hover-bg);
+}
+
+.grid-row-selected {
+    background-color: var(--sg-row-selected-bg);
+    color: var(--sg-row-selected-text);
+}
+
+.grid-row-selected:hover {
+    background-color: var(--sg-row-selected-hover-bg);
+}
+
+.grid-select-editor {
+    padding: 3px 6px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 0 none;
+    outline: none;
+    background-color: var(--sg-input-bg);
+    color: var(--sg-text);
+    box-shadow: inset 0 0 0 2px var(--sg-accent);
+    font-size: var(--sg-font-size);
+    line-height: var(--sg-line-height);
+    font-family: var(--sg-font-family);
+}
+
+.grid-text-editor, .grid-integer-editor, .grid-float-editor {
+    border: 0 none;
+    outline: none;
+    box-sizing: content-box;
+    height: 100%;
+    margin: 0;
+    padding: 0 8px;
+    width: 100%;
+    background-color: var(--sg-input-bg);
+    color: var(--sg-text);
+    box-shadow: inset 0 0 0 2px var(--sg-accent);
+    font-size: var(--sg-font-size);
+    line-height: var(--sg-line-height);
+    font-family: var(--sg-font-family);
+}
+
+.grid-textarea-editor {
+    z-index: 1;
+    margin: 0;
+    padding: 6px 8px;
+    font-size: var(--sg-font-size);
+    font-family: var(--sg-font-family);
+    background-color: var(--sg-input-bg);
+    color: var(--sg-text);
+    border: 1px solid var(--sg-accent);
+    border-radius: var(--sg-radius-sm);
+    box-shadow: var(--sg-shadow-menu);
+    outline: none;
+}
+
+.grid-window {
+    display: inline-block;
+    z-index: 100;
+}
+
+.grid-viewport .disabled-color {
+    color: var(--sg-disabled-color);
+}

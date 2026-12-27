@@ -1,0 +1,182 @@
+/* Icons drawn with borders in the theme colors, without fonts and images */
+.grid-icon {
+    box-sizing: border-box;
+    cursor: default;
+    display: inline-block;
+    font-style: normal;
+    height: 12px;
+    position: relative;
+    text-align: center;
+    vertical-align: -1px;
+    width: 12px;
+    color: var(--sg-icon-color);
+}
+
+.grid-icon:before {
+    box-sizing: border-box;
+    content: "";
+    position: absolute;
+}
+
+/* Checkbox */
+.grid-icon-checkbox, .grid-icon-checkbox-checked {
+    border: 1px solid var(--sg-icon-color);
+    border-radius: 3px;
+}
+
+.grid-icon-checkbox-checked {
+    background-color: var(--sg-icon-checked);
+    border-color: var(--sg-icon-checked);
+    color: var(--sg-accent-text);
+}
+
+.grid-icon-checkbox-checked:before {
+    border: solid var(--sg-accent-text);
+    border-width: 0 2px 2px 0;
+    height: 7px;
+    left: 3px;
+    top: 1px;
+    transform: rotate(45deg);
+    width: 4px;
+}
+
+/* Radio */
+.grid-icon-radio, .grid-icon-radio-checked {
+    border: 1px solid var(--sg-icon-color);
+    border-radius: 50%;
+}
+
+.grid-icon-radio-checked {
+    border-color: var(--sg-icon-checked);
+    color: var(--sg-icon-checked);
+}
+
+.grid-icon-radio-checked:before {
+    border: 3px solid var(--sg-icon-checked);
+    border-radius: 50%;
+    left: 2px;
+    top: 2px;
+}
+
+/* Star */
+.grid-icon-star, .grid-icon-star-checked {
+    font-size: 16px;
+    line-height: 12px;
+}
+
+.grid-icon-star:before, .grid-icon-star-checked:before {
+    content: "\2606";
+    left: -3px;
+    width: 18px;
+}
+
+.grid-icon-star-checked {
+    color: var(--sg-icon-star);
+}
+
+.grid-icon-star-checked:before {
+    content: "\2605";
+}
+
+/* Sorting */
+.grid-sort-icon-asc:before, .grid-sort-icon-desc:before {
+    border: solid var(--sg-icon-sort);
+    box-sizing: border-box;
+    content: "";
+    display: inline-block;
+    height: 6px;
+    transform: rotate(45deg);
+    width: 6px;
+}
+
+.grid-sort-icon-asc:before {
+    border-width: 1.5px 0 0 1.5px;
+    vertical-align: -1px;
+}
+
+.grid-sort-icon-desc:before {
+    border-width: 0 1.5px 1.5px 0;
+    vertical-align: 3px;
+}
+
+/* Filter */
+.grid-header-filter:before {
+    border: 4px solid transparent;
+    border-bottom-width: 0;
+    border-top-color: var(--sg-icon-filter);
+    content: "";
+    display: inline-block;
+    vertical-align: 2px;
+    transition: border-top-color 0.12s ease;
+}
+
+.grid-header-filter-active .grid-header-filter:before {
+    border-top-color: var(--sg-icon-filter-active);
+    border-width: 5px 5px 0 5px;
+    vertical-align: 1px;
+}
+
+/* Editors */
+.grid-select-icon-formatter,
+.grid-text-icon-formatter,
+.grid-date-icon-formatter {
+    padding-right: 22px;
+}
+
+.grid-select-icon-formatter:before, .grid-select-icon-formatter:after,
+.grid-text-icon-formatter:before, .grid-text-icon-formatter:after,
+.grid-date-icon-formatter:before, .grid-date-icon-formatter:after {
+    box-sizing: border-box;
+    color: var(--sg-icon-editor);
+    content: "";
+    cursor: default;
+    margin-top: -6px;
+    position: absolute;
+    top: 50%;
+}
+
+.grid-select-icon-formatter:before, .grid-date-icon-formatter:before {
+    border: 1px solid;
+    border-radius: 2px;
+    height: 12px;
+    right: 3px;
+    width: 12px;
+}
+
+.grid-select-icon-formatter:after {
+    border: 3px solid transparent;
+    border-bottom-width: 0;
+    border-top-color: var(--sg-icon-editor);
+    margin-top: -1px;
+    right: 6px;
+}
+
+.grid-text-icon-formatter:before {
+    border: 2px solid;
+    border-radius: 1px 1px 0 0;
+    height: 9px;
+    right: 5px;
+    transform: rotate(45deg);
+    width: 4px;
+}
+
+.grid-text-icon-formatter:after {
+    border: 2px solid transparent;
+    border-bottom-color: var(--sg-icon-editor);
+    border-left-color: var(--sg-icon-editor);
+    margin-top: 1px;
+    right: 9px;
+}
+
+.grid-date-icon-formatter:before {
+    border-top-width: 4px;
+}
+
+.grid-date-icon-formatter:after {
+    border-left: 2px solid;
+    border-right: 2px solid;
+    height: 3px;
+    margin-top: -8px;
+    right: 5px;
+    width: 8px;
+}

@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Columns alignment</title>
+    <title>Cell &amp; row alignment</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -26,7 +25,7 @@
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Name", 'field': "name", 'width': 100 },
                 { 'name': "Surname", 'field': "surname", 'width': 100 },
@@ -36,36 +35,36 @@
             ];
 
             var grid;
-            $.getJSON("generated50.json", function (items) {
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
                 for (var i = 0; i < items.length; i++) items[i].height = 50;
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
             });
 
-            $('.alltoright').on('click', function () {
+            document.querySelector('.alltoright').addEventListener('click', function () {
                 grid.getColumnsModel().setColumnsProperty('align', 'right');
             });
 
-            $('.alltoleft').on('click', function () {
+            document.querySelector('.alltoleft').addEventListener('click', function () {
                 grid.getColumnsModel().setColumnsProperty('align', 'left');
             });
 
-            $('.alltocenter').on('click', function () {
+            document.querySelector('.alltocenter').addEventListener('click', function () {
                 grid.getColumnsModel().setColumnsProperty('align', 'center');
             });
 
-            $('.alltotop').on('click', function () {
+            document.querySelector('.alltotop').addEventListener('click', function () {
                 grid.getRowsModel().setRowsProperty('valign', 'top');
             });
 
-            $('.alltobottom').on('click', function () {
+            document.querySelector('.alltobottom').addEventListener('click', function () {
                 grid.getRowsModel().setRowsProperty('valign', 'bottom');
             });
 
-            $('.alltomiddle').on('click', function () {
+            document.querySelector('.alltomiddle').addEventListener('click', function () {
                 grid.getRowsModel().setRowsProperty('valign', 'middle');
             });
 
-            $('.alltobaseline').on('click', function () {
+            document.querySelector('.alltobaseline').addEventListener('click', function () {
                 grid.getRowsModel().setRowsProperty('valign', 'baseline');
             });
         });

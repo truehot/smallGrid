@@ -1,0 +1,160 @@
+/* Plugins styles for SmallGrid */
+
+/* Header filter menu */
+.grid-header-menu {
+    cursor: default;
+    text-align: left;
+    background-color: var(--sg-menu-bg);
+    color: var(--sg-text);
+    border-radius: var(--sg-radius);
+    box-shadow: var(--sg-shadow-menu);
+    font-family: var(--sg-font-family);
+    font-size: var(--sg-font-size);
+    width: 200px;
+    max-width: 200px;
+}
+
+.grid-header-menu-content {
+    display: block;
+    box-sizing: border-box;
+    padding: 12px;
+    vertical-align: middle;
+    position: relative;
+    border: 1px solid var(--sg-border-strong);
+    border-radius: var(--sg-radius);
+}
+
+.grid-header-menu input[type="text"],
+.grid-header-menu select {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    background-color: var(--sg-input-bg);
+    color: var(--sg-text);
+    border: 1px solid var(--sg-border-strong);
+    border-radius: var(--sg-radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 16px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grid-header-menu input[type="text"]:focus,
+.grid-header-menu select:focus {
+    border-color: var(--sg-accent);
+    box-shadow: 0 0 0 2px var(--sg-focus-ring);
+}
+
+.grid-header-menu .btn-submit,
+.grid-header-menu .btn-clear {
+    box-sizing: border-box;
+    padding: 6px 8px;
+    margin-bottom: 0;
+    border-radius: var(--sg-radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.grid-header-menu .btn-submit {
+    width: 54%;
+    background-color: var(--sg-accent);
+    color: var(--sg-accent-text);
+    border: 1px solid var(--sg-accent);
+}
+
+.grid-header-menu .btn-submit:hover {
+    background-color: var(--sg-accent-hover);
+    border-color: var(--sg-accent-hover);
+}
+
+.grid-header-menu .btn-clear {
+    width: 42%;
+    background-color: var(--sg-btn-secondary-bg);
+    color: var(--sg-btn-secondary-text);
+    border: 1px solid var(--sg-btn-secondary-border);
+}
+
+.grid-header-menu .btn-clear:hover {
+    background-color: var(--sg-btn-secondary-hover-bg);
+}
+
+.grid-header-menu .btn-submit + .btn-clear {
+    margin-left: 4%;
+}
+
+/* Column picker menu */
+.grid-columnpicker-menu {
+    display: inline-block;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    text-align: left;
+    background-color: var(--sg-menu-bg);
+    color: var(--sg-text);
+    border-radius: var(--sg-radius);
+    box-shadow: var(--sg-shadow-menu);
+    font-family: var(--sg-font-family);
+    font-size: var(--sg-font-size);
+}
+
+.grid-columnpicker-menu div * {
+    cursor: pointer;
+}
+
+.grid-columnpicker-menucontent {
+    overflow-y: auto;
+    max-height: 240px;
+    min-width: 150px;
+    display: inline-block;
+    padding: 6px;
+    vertical-align: middle;
+    position: relative;
+    border: 1px solid var(--sg-border-strong);
+    border-radius: var(--sg-radius);
+}
+
+.grid-columnpicker-menucontent > div {
+    margin: 0;
+    white-space: nowrap;
+    border-radius: var(--sg-radius-sm);
+    transition: background-color 0.1s ease;
+}
+
+.grid-columnpicker-menucontent > div:hover {
+    background-color: var(--sg-menu-hover-bg);
+}
+
+.grid-columnpicker-menucontent label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    line-height: 18px;
+}
+
+.grid-columnpicker-menucontent input {
+    margin: 0;
+    accent-color: var(--sg-accent);
+}
+
+/* Formatters */
+.grid-textarea-formatter {
+    overflow: hidden;
+    white-space: nowrap;
+    height: 100%;
+    width: 100%;
+}
+
+.grid-textarea-formatter > div {
+    margin: 2px;
+}
+
+.grid-cell-align-right .grid-textarea-formatter > div {
+    margin-right: 16px;
+}

@@ -1,25 +1,27 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Background of columns/rows/cells</title>
+    <title>Custom row, column &amp; cell styling</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
     <style>
         .darkslategray {
-            background-color: darkslategray;
+            background-color: #334155;
+            color: #f8fafc;
         }
 
         .gray {
-            background-color: gray;
+            background-color: #475569;
+            color: #f8fafc;
         }
 
         .dimgray {
-            background-color: dimgray;
+            background-color: #1e40af;
+            color: #f8fafc;
         }
     </style>
 
@@ -35,7 +37,7 @@
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Name", 'field': "name", 'width': 100, 'filterable': true },
                 { 'name': "Surname", 'field': "surname", 'width': 100, 'filterable': true },
@@ -45,11 +47,11 @@
             ];
 
             var grid;
-            $.getJSON("generated50.json", function (items) {
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns);
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns);
             });
 
-            $('.changeColumnBackground').on('click', function () {
+            document.querySelector('.changeColumnBackground').addEventListener('click', function () {
                 var column = grid.getColumnsModel().getColumnByIndex(0);
                 if (column) {
                     column.cellCssClass = 'darkslategray';
@@ -57,7 +59,7 @@
                 }
             });
 
-            $('.changeRowBackground').on('click', function () {
+            document.querySelector('.changeRowBackground').addEventListener('click', function () {
                 var row = grid.getRowsModel().getRowByIndex(0);
                 if (row) {
                     row.rowCssClass = 'gray';
@@ -65,7 +67,7 @@
                 }
             });
 
-            $('.changeCellBackground').on('click', function () {
+            document.querySelector('.changeCellBackground').addEventListener('click', function () {
                 var row = grid.getRowsModel().getRowByIndex(Math.floor(Math.random() * 18));
                 if (row) {
                     var column = columns[Math.floor(Math.random() * 5)];

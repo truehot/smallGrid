@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-    <title>Resizeable columns</title>
+    <title>Resizable columns</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.all.css" type="text/css" />
-    <script src="../libs/jquery-2.1.4.min.js"></script>
-    <script src="../small.grid.all.min.js"></script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/styles.all.css" type="text/css" />
+    <script src="../dist/small.grid.all.min.js"></script>
     <link rel="stylesheet" href="example.css" type="text/css" />
     <script src="example.js"></script>
 </head>
@@ -17,14 +16,13 @@
             <div class="small-grid" style="width: 600px; height: 500px;"></div>
         </div>
         <div class="additional-actions">
-            <label><input type="checkbox" class="auto-chechbox" />Add last virtual column when columns resized</label>
-            <button class="resizeColumnsClass">Resize columns</button>
-            <!--<button class="resizeClass">Resize</button>-->
+            <label><input type="checkbox" class="auto-chechbox" /> Fill empty space with trailing column</label>
+            <button class="resizeColumnsClass">Fit columns to grid</button>
         </div>
     </div>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             var columns = [
                 { 'name': "Name", 'field': "name", 'width': 100, 'resizeable': true, 'maxWidth': 200 },
                 { 'name': "Surname", 'field': "surname", 'width': 100, 'resizeable': true },
@@ -34,20 +32,18 @@
             ];
 
             var grid;
-            $.getJSON("generated50.json", function (items) {
-                grid = new SmallGrid.Grid.Create($('.small-grid'), items, columns, { "plugins": { "AutoResize": { enabled: false } } });
+            fetch("generated50.json").then(function (response) { return response.json(); }).then(function (items) {
+                grid = new SmallGrid.Grid.Create(document.querySelector('.small-grid'), items, columns, { "plugins": { "AutoResize": { enabled: false } } });
 
-                $('.auto-chechbox').prop('checked', grid.getSettings().showLastColumn).change(function () {
+                var checkbox = document.querySelector('.auto-chechbox');
+                checkbox.checked = grid.getSettings().showLastColumn;
+                checkbox.addEventListener('change', function () {
                     grid.getSettings().showLastColumn = this.checked;
                     grid.getView().render();
                 });
             });
 
-            $('.resizeClass').on('click', function () {
-                grid.getView().resize().render();
-            });
-
-            $('.resizeColumnsClass').on('click', function () {
+            document.querySelector('.resizeColumnsClass').addEventListener('click', function () {
                 grid.getPlugin('AutoResize').resizeColumns();
             });
 
